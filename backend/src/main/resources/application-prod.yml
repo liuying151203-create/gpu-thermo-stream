@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    password: ${POSTGRES_PASSWORD}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+  flyway:
+    locations: classpath:db/migration
+
+thermostream:
+  security:
+    # V2 is immutable. Rotate or disable its default accounts before serving traffic.
+    strict-prod: true
+  cors:
+    allowed-origins: ${THERMOSTREAM_ALLOWED_ORIGINS}
